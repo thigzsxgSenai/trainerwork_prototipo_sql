@@ -1,0 +1,56 @@
+services:
+  database:
+    image: postgres:17-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: ${PGDATABASE:-trainerwork}
+      POSTGRES_USER: ${PGUSER:-postgres}
+      POSTGRES_PASSWORD: ${PGPASSWORD:?Configure PGPASSWORD no arquivo .env}
+    ports:
+      - "127.0.0.1:${PG_EXPOSE_PORT:-5433}:5432"
+    volumes:
+      - trainerwork-postgres:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${PGUSER:-postgres} -d ${PGDATABASE:-trainerwork}"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+  app:
+    build: .
+    init: true
+    restart: unless-stopped
+    depends_on:
+      database:
+        condition: service_healthy
+    ports:
+      - "127.0.0.1:${HOST_PORT:-8091}:8090"
+    environment:
+      NODE_ENV: production
+      TW_HOST: 0.0.0.0
+      TW_PORT: "8090"
+      PGHOST: database
+      PGPORT: "5432"
+      PGDATABASE: ${PGDATABASE:-trainerwork}
+      PGUSER: ${PGUSER:-postgres}
+      PGPASSWORD: ${PGPASSWORD}
+      TW_DEMO_SEED: "0"
+      TW_BOOTSTRAP_ADMIN_EMAIL: ${TW_BOOTSTRAP_ADMIN_EMAIL:-}
+      TW_BOOTSTRAP_ADMIN_PASSWORD: ${TW_BOOTSTRAP_ADMIN_PASSWORD:-}
+      TW_BOOTSTRAP_ADMIN_NAME: ${TW_BOOTSTRAP_ADMIN_NAME:-Administrador}
+    read_only: true
+    tmpfs:
+      - /tmp
+    cap_drop:
+      - ALL
+    security_opt:
+      - no-new-privileges:true
+    healthcheck:
+      test: ["CMD", "node", "-e", "fetch('http://127.0.0.1:8090/api/health').then(r => process.exit(r.ok ? 0 : 1)).catch(() => process.exit(1))"]
+      interval: 30s
+      timeout: 5s
+      start_period: 10s
+      retries: 3
+
+volumes:
+  trainerwork-postgres:

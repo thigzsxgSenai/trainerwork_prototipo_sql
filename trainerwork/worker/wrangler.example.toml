@@ -1,0 +1,23 @@
+# Trainer Work - exemplo de configuração do Worker (SEM segredos).
+# Copie para wrangler.toml e ajuste. Segredos via: wrangler secret put UPLOAD_TOKEN
+name = "trainer-work-anexos"
+main = "r2-upload-worker.js"
+compatibility_date = "2024-10-01"
+
+# Substitua pelo nome real do seu bucket R2:
+[[r2_buckets]]
+binding = "ARQUIVOS"
+bucket_name = "SEU_BUCKET_R2"
+
+[vars]
+# Origens permitidas (produção: só seu domínio; local demo já incluso como fallback no código)
+ALLOWED_ORIGINS = "https://SEU_DOMINIO,http://localhost:8090"
+# Base pública dos arquivos (use o próprio Worker ou domínio com R2 público):
+PUBLIC_BASE = "https://SEU_WORKER.workers.dev/public"
+# Teto por arquivo (MB):
+MAX_MB = "120"
+# "1" exige token em POST/PUT/GET /list; "0" = aberto (só para teste local):
+REQUIRE_AUTH = "1"
+
+# SEGREDOS (nunca neste arquivo):
+#   wrangler secret put UPLOAD_TOKEN   -> token longo gerado por você

@@ -1,0 +1,9 @@
+.git
+.trainerwork
+node_modules
+*.sqlite
+*.sqlite-shm
+*.sqlite-wal
+.env
+.env.*
+npm-debug.log*

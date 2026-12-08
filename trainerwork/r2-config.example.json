@@ -1,0 +1,6 @@
+{
+  "bucket": "SEU_BUCKET_R2",
+  "publicBase": "https://SEU_SUBDOMINIO_OU_WORKER/public",
+  "workerUrl": "https://SEU_WORKER.workers.dev",
+  "NOTA": "NUNCA coloque API Token, Access Key ID ou Secret Access Key neste arquivo nem no frontend. Segredos ficam SOMENTE no Cloudflare Worker (variaveis de ambiente / secrets). Este arquivo e apenas exemplo com placeholders. O arquivo real (r2-config.json) nao deve ser commitado."
+}
