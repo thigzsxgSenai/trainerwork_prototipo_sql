@@ -1,127 +1,130 @@
-# Trainer Work
+# TRAINER WORK
 
-Aplicação web para organizar trilhas de treinamento, acompanhar progresso, aplicar avaliações e orientar encaminhamentos da equipe. O frontend permanece em HTML, CSS e JavaScript; o backend Node.js utiliza PostgreSQL.
+## 1. Sobre o projeto
 
-## Requisitos
+O **TRAINER WORK** é uma plataforma web voltada ao gerenciamento de treinamentos empresariais. Seu objetivo é centralizar conteúdos de capacitação, facilitar o acesso dos colaboradores aos materiais e permitir que a empresa acompanhe o desenvolvimento e o desempenho dos funcionários.
 
-- Node.js 22.13 ou superior.
-- PostgreSQL 15 ou superior em execução.
-- Acesso ao banco `trainerwork` e permissão para criar tabelas/índices.
+A plataforma permite organizar treinamentos, disponibilizar materiais de aprendizagem e realizar avaliações, contribuindo para uma gestão mais eficiente da capacitação profissional.
 
-## 1. Preparar o PostgreSQL
+## 2. Integrantes e responsabilidades
 
-No pgAdmin 4:
+| Integrante | Responsabilidade |
+|---|---|
+| [Nome do integrante 1] | [Responsabilidade no projeto] |
+| [Nome do integrante 2] | [Responsabilidade no projeto] |
+| [Nome do integrante 3] | [Responsabilidade no projeto] |
+| [Nome do integrante 4] | [Responsabilidade no projeto] |
 
-1. Conecte ao servidor PostgreSQL local.
-2. Clique com o botão direito em **Databases** e escolha **Create > Database**.
-3. Crie um banco chamado `trainerwork`.
-4. Mantenha o proprietário `postgres` (ou o usuário que utilizará na aplicação).
+*Preencher com os nomes e as funções efetivamente desempenhadas por cada integrante.*
 
-Use um banco vazio para a primeira migração. O script cria as tabelas e importa os registros do SQLite.
+## 3. Tecnologias e ferramentas utilizadas
 
-## 2. Configurar o projeto
+| Tecnologia/Ferramenta | Aplicação no projeto |
+|---|---|
+| HTML5 | Estruturação das páginas da plataforma. |
+| CSS3 | Estilização e organização visual da interface. |
+| JavaScript | Implementação das funcionalidades e interações. |
+| Node.js | Execução do ambiente backend e da API. |
+| PostgreSQL | Gerenciamento e armazenamento dos dados. |
+| pgAdmin 4 | Administração e gerenciamento do banco de dados. |
+| Git e GitHub | Controle de versão e hospedagem do código-fonte. |
+| Visual Studio Code | Ambiente de desenvolvimento. |
 
-Abra o terminal na pasta `trainerwork` e execute:
+## 4. Pré-requisitos
 
-```powershell
-Copy-Item .env.example .env
+Antes de executar o projeto, é necessário instalar:
+
+- **Node.js:** ambiente de execução JavaScript.
+- **PostgreSQL:** sistema de gerenciamento de banco de dados.
+- **pgAdmin 4:** ferramenta para administrar o PostgreSQL.
+- **Git:** ferramenta para controle de versão.
+- **Visual Studio Code:** editor de código recomendado.
+
+## 5. Instalação e configuração
+
+### 5.1. Clonar o repositório
+
+Abra o terminal e execute:
+
+```bash
+git clone https://github.com/SEU-USUARIO/TRAINER-WORK.git
 ```
 
-Edite o arquivo `.env` e informe a senha do usuário PostgreSQL:
+Entre na pasta do projeto:
 
-```env
-PGHOST=127.0.0.1
-PGPORT=5432
-PGDATABASE=trainerwork
-PGUSER=postgres
-PGPASSWORD=sua_senha_do_postgres
-TW_PORT=8090
-TW_HOST=127.0.0.1
-TW_DEMO_SEED=0
+```bash
+cd TRAINER-WORK
 ```
 
-Não compartilhe o arquivo `.env` nem envie sua senha. O `.env` está listado no `.gitignore`.
+### 5.2. Instalar as dependências
 
-Instale as dependências:
+Execute o comando:
 
-```powershell
+```bash
 npm install
 ```
 
-## 3. Migrar os dados existentes do SQLite
+Esse comando instala as dependências definidas no arquivo `package.json`.
 
-O arquivo original `.trainerwork/trainerwork.sqlite` não é apagado nem alterado pelo processo de migração.
+### 5.3. Configurar o banco de dados
 
-Execute:
+1. Abra o PostgreSQL utilizando o pgAdmin 4.
+2. Crie um banco de dados para o projeto, conforme a configuração utilizada pela aplicação.
+3. Verifique os scripts SQL ou migrations disponibilizados no repositório.
+4. Configure os dados de conexão no arquivo `.env`, seguindo o modelo disponibilizado em `.env.example`.
 
-```powershell
-npm run db:migrate
-```
+**Importante:** não compartilhe credenciais reais do banco de dados. Cada pessoa deve configurar sua própria conexão local.
 
-O script importa/atualiza usuários, setores, treinamentos, avaliações, atribuições, progresso, dados gerais, sessões e eventos de segurança. Os hashes de senha existentes são preservados; não é necessário redefinir as senhas.
+### 5.4. Executar o projeto
 
-**Importante:** faça a migração para um banco PostgreSQL vazio. O script utiliza `ON CONFLICT` para atualizar registros com as mesmas chaves, mas não remove registros extras que já existam no PostgreSQL.
+Com as dependências instaladas e o banco de dados configurado, execute:
 
-Ao final, o terminal informa a quantidade importada de cada tabela. Confira também no pgAdmin se as tabelas foram criadas.
-
-## 4. Executar o TRAINER WORK
-
-```powershell
+```bash
 npm start
 ```
 
-Abra <http://127.0.0.1:8090/>. O endpoint <http://127.0.0.1:8090/api/health> deve informar `storage: postgresql`.
+A aplicação será iniciada conforme a configuração definida no projeto.
 
-Para desenvolvimento com reinício automático:
+Caso o frontend e o backend possuam comandos de inicialização separados, consulte os scripts disponíveis no `package.json`.
 
-```powershell
-npm run dev
-```
+## 6. Estrutura do projeto
 
-Se a porta 8090 estiver ocupada, execute:
+A organização dos arquivos deve seguir a estrutura efetivamente utilizada no repositório. Entre os principais componentes estão:
 
-```powershell
-$env:TW_PORT = "8091"
-npm start
-```
+- `index.html`: página inicial da aplicação.
+- `css/`: arquivos responsáveis pela estilização.
+- `js/`: scripts e funcionalidades do frontend.
+- `assets/`: imagens, ícones e demais recursos visuais.
+- `server/`: implementação do backend e da API.
+- `database/`: scripts e arquivos relacionados ao banco de dados.
+- `package.json`: informações do projeto e dependências.
+- `.env.example`: modelo de configuração das variáveis de ambiente.
+- `README.md`: documentação principal.
 
-## Configuração alternativa por URL
+## 7. Banco de dados
 
-Em vez das variáveis `PG*`, é possível definir `TW_DATABASE_URL`:
+O TRAINER WORK utiliza o **PostgreSQL** para armazenar e gerenciar as informações da plataforma.
 
-```env
-TW_DATABASE_URL=postgresql://postgres:SENHA@127.0.0.1:5432/trainerwork
-```
+Entre as principais tabelas utilizadas estão:
 
-Evite caracteres especiais sem codificação na senha quando utilizar uma URL de conexão.
+- `users`: usuários cadastrados.
+- `sectors`: setores da empresa.
+- `trainings`: treinamentos disponíveis.
+- `exams`: avaliações.
+- `assignments`: atribuições de treinamentos.
+- `progress`: acompanhamento do progresso.
+- `sessions`: sessões de acesso.
+- `security_events`: eventos de segurança.
+- `app_data`: dados auxiliares da aplicação.
 
-## Executar com Docker Compose (opcional)
+## 8. Controle de versão
 
-O Compose inicia seu próprio PostgreSQL em contêiner, separado da instalação local. Configure `.env` com `PGPASSWORD` forte e, se o banco estiver vazio, configure também `TW_BOOTSTRAP_ADMIN_EMAIL` e `TW_BOOTSTRAP_ADMIN_PASSWORD` (mínimo de 12 caracteres).
+O projeto utiliza Git e GitHub para controle de versão, organização do código-fonte e acompanhamento das alterações realizadas durante o desenvolvimento.
 
-```powershell
-Copy-Item .env.example .env
-docker compose up --build -d
-```
+O repositório é privado e permite o compartilhamento do projeto com os colaboradores autorizados.
 
-Acesse <http://127.0.0.1:8091/>. O PostgreSQL do Compose fica exposto em `127.0.0.1:5433` para evitar conflito com o PostgreSQL local na porta 5432. O volume `trainerwork-postgres` preserva os dados; `docker compose down -v` apaga o volume e os dados.
+## 9. Considerações finais
 
-## Testes
+O TRAINER WORK busca oferecer uma solução centralizada para o gerenciamento de treinamentos empresariais, facilitando a organização dos conteúdos, o acompanhamento dos colaboradores e a administração das atividades de capacitação.
 
-Os testes de integração usam um banco PostgreSQL exclusivo. Configure `TW_TEST_DATABASE_URL` apontando para um banco de testes descartável antes de executar `npm test`. A suíte limpa as tabelas desse banco antes dos testes.
-
-```powershell
-$env:TW_TEST_DATABASE_URL = "postgresql://postgres:SENHA@127.0.0.1:5432/trainerwork_test"
-npm test
-```
-
-Não aponte `TW_TEST_DATABASE_URL` para o banco de produção ou para o banco principal de trabalho.
-
-## Segurança e operação
-
-- A API valida sessão e perfil no servidor; as avaliações são corrigidas no servidor e os gabaritos não são enviados ao navegador.
-- Senhas são armazenadas com hash scrypt; a migração mantém os hashes existentes.
-- Credenciais são lidas do `.env`, que não deve ser versionado.
-- Em produção, publique atrás de HTTPS e configure backups regulares do PostgreSQL.
-- Vídeos e prévias de documentos são simulados nesta versão. O envio de arquivos depende da configuração de armazenamento externo.
-- O indicador de atenção é uma simulação visual, não captura nem envia imagens e não influencia avaliações ou decisões.
+Este documento apresenta as principais tecnologias, os requisitos e as orientações necessárias para configurar e executar o projeto em um ambiente local.
