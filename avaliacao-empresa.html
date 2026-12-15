@@ -1,0 +1,567 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f6f7fb">
+  <title>Avalie sua experiência</title>
+  <style>
+    :root {
+      color-scheme: light;
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      color: #20243a;
+      background: #f6f7fb;
+      font-synthesis: none;
+      text-rendering: optimizeLegibility;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      min-width: 320px;
+      min-height: 100vh;
+      margin: 0;
+      padding: 32px 16px;
+      display: grid;
+      place-items: center;
+      background:
+        radial-gradient(ellipse at 12% 8%, rgb(116 102 255 / 9%), transparent 32rem),
+        radial-gradient(ellipse at 92% 90%, rgb(40 190 158 / 8%), transparent 28rem),
+        #f6f7fb;
+    }
+
+    button, textarea { font: inherit; }
+
+    .app {
+      width: min(100%, 720px);
+      overflow: hidden;
+      border: 1px solid #e8eaf2;
+      border-radius: 24px;
+      background: #fff;
+      box-shadow: 0 24px 80px rgb(34 40 75 / 10%);
+    }
+
+    .topbar {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 20px 24px;
+      border-bottom: 1px solid #eef0f5;
+    }
+
+    .brand-mark {
+      width: 64px;
+      height: 64px;
+      display: grid;
+      place-items: center;
+      flex: 0 0 auto;
+      border-radius: 14px;
+      overflow: hidden;
+      background: #f2efff;
+    }
+
+    .brand-mark img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center 20%;
+    }
+
+    .brand-copy { min-width: 0; }
+    .brand-copy strong { display: block; font-size: 15px; }
+    .brand-copy span { color: #767b90; font-size: 13px; }
+
+    .online {
+      width: 9px;
+      height: 9px;
+      margin-left: auto;
+      border-radius: 50%;
+      background: #30bd8b;
+      box-shadow: 0 0 0 4px #e8f8f2;
+    }
+
+    .chat {
+      min-height: 410px;
+      max-height: min(58vh, 620px);
+      overflow-y: auto;
+      padding: 28px 24px;
+      scroll-behavior: smooth;
+    }
+
+    .message {
+      width: fit-content;
+      max-width: min(88%, 500px);
+      margin: 0 0 14px;
+      padding: 13px 16px;
+      border-radius: 18px 18px 18px 5px;
+      color: #373b51;
+      background: #f1f2f8;
+      line-height: 1.55;
+      animation: appear 180ms ease-out both;
+      overflow-wrap: anywhere;
+    }
+
+    .message.user {
+      margin-left: auto;
+      border-radius: 18px 18px 5px 18px;
+      color: #fff;
+      background: #6554e8;
+    }
+
+    .message small {
+      display: block;
+      margin-top: 5px;
+      color: #85899c;
+      font-size: 11px;
+    }
+
+    .message.user small { color: rgb(255 255 255 / 75%); }
+
+    .composer {
+      min-height: 94px;
+      padding: 18px 24px 22px;
+      border-top: 1px solid #eef0f5;
+      background: #fff;
+    }
+
+    .prompt-label {
+      margin: 0 0 11px;
+      color: #777c90;
+      font-size: 12px;
+      font-weight: 650;
+      letter-spacing: .04em;
+      text-transform: uppercase;
+    }
+
+    .rating {
+      display: grid;
+      grid-template-columns: repeat(10, minmax(0, 1fr));
+      gap: 7px;
+    }
+
+    .rating button {
+      min-width: 0;
+      height: 42px;
+      border: 1px solid #e3e5ee;
+      border-radius: 11px;
+      color: #454a61;
+      background: #fff;
+      cursor: pointer;
+      font-weight: 650;
+      transition: border-color 140ms ease, background 140ms ease, color 140ms ease, transform 140ms ease;
+    }
+
+    .rating button:hover {
+      transform: translateY(-2px);
+      border-color: #7666f4;
+      color: #5848df;
+      background: #f5f3ff;
+    }
+
+    button:focus-visible, textarea:focus-visible {
+      outline: 3px solid rgb(101 84 232 / 35%);
+      outline-offset: 2px;
+    }
+
+    .scale-labels {
+      display: flex;
+      justify-content: space-between;
+      margin-top: 8px;
+      color: #85899c;
+      font-size: 11px;
+    }
+
+    .text-entry { display: grid; gap: 10px; }
+
+    .text-entry textarea {
+      width: 100%;
+      min-height: 82px;
+      resize: vertical;
+      padding: 12px 14px;
+      border: 1px solid #e3e5ee;
+      border-radius: 13px;
+      color: #30354b;
+      background: #fff;
+      line-height: 1.5;
+    }
+
+    .text-entry textarea::placeholder { color: #9a9daf; }
+
+    .actions {
+      display: flex;
+      justify-content: flex-end;
+      gap: 9px;
+    }
+
+    .action-button {
+      min-height: 40px;
+      padding: 0 15px;
+      border: 1px solid #e3e5ee;
+      border-radius: 11px;
+      color: #555a70;
+      background: #fff;
+      cursor: pointer;
+      font-weight: 600;
+    }
+
+    .action-button.primary {
+      border-color: #6554e8;
+      color: #fff;
+      background: #6554e8;
+    }
+
+    .action-button:hover { filter: brightness(.97); }
+
+    .privacy {
+      margin: 12px 0 0;
+      color: #999daf;
+      font-size: 11px;
+      text-align: center;
+    }
+
+    .restart {
+      display: block;
+      margin: 4px auto 0;
+      padding: 8px 12px;
+      border: 0;
+      color: #5b4be0;
+      background: transparent;
+      cursor: pointer;
+      font-weight: 650;
+    }
+
+    .restart:hover { text-decoration: underline; }
+    [hidden] { display: none !important; }
+
+    @keyframes appear {
+      from { opacity: 0; transform: translateY(5px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    @media (max-width: 520px) {
+      body { padding: 12px; }
+      .app { border-radius: 19px; }
+      .topbar { padding: 16px; }
+      .chat { min-height: 360px; max-height: 54vh; padding: 22px 16px; }
+      .composer { padding: 16px; }
+      .rating { gap: 4px; }
+      .rating button { height: 39px; border-radius: 9px; font-size: 13px; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; transition-duration: .01ms !important; }
+    }
+  </style>
+</head>
+<body>
+  <main class="app" aria-label="Chatbot de avaliação da empresa">
+    <header class="topbar">
+      <div class="brand-mark" aria-hidden="true">
+        <img src="Pasted Image.png" alt="">
+      </div>
+      <div class="brand-copy">
+        <strong>Arqui</strong>
+        <span>Pesquisa de experiência</span>
+      </div>
+      <span class="online" role="img" aria-label="Disponível"></span>
+    </header>
+
+    <section class="chat" id="chat" aria-live="polite" aria-label="Conversa"></section>
+
+    <section class="composer" aria-label="Sua resposta">
+      <div id="rating-panel" hidden>
+        <p class="prompt-label">Escolha uma nota de 1 a 10</p>
+        <div class="rating" role="group" aria-label="Nota de avaliação">
+          <button type="button" aria-label="Nota 1">1</button>
+          <button type="button" aria-label="Nota 2">2</button>
+          <button type="button" aria-label="Nota 3">3</button>
+          <button type="button" aria-label="Nota 4">4</button>
+          <button type="button" aria-label="Nota 5">5</button>
+          <button type="button" aria-label="Nota 6">6</button>
+          <button type="button" aria-label="Nota 7">7</button>
+          <button type="button" aria-label="Nota 8">8</button>
+          <button type="button" aria-label="Nota 9">9</button>
+          <button type="button" aria-label="Nota 10">10</button>
+        </div>
+        <div class="scale-labels" aria-hidden="true"><span>1 · Muito insatisfeito</span><span>10 · Muito satisfeito</span></div>
+      </div>
+
+      <form class="text-entry" id="comment-form" hidden>
+        <label class="prompt-label" for="comment">Seu comentário (opcional)</label>
+        <textarea id="comment" maxlength="500" placeholder="Escreva sua resposta aqui..."></textarea>
+        <div class="actions">
+          <button class="action-button" type="button" id="skip-button">Pular</button>
+          <button class="action-button primary" type="submit">Enviar</button>
+        </div>
+      </form>
+
+      <div id="finished-panel" hidden>
+        <button class="restart" id="restart-button" type="button">Fazer outra avaliação</button>
+        <p class="privacy">Suas respostas ficam nesta página e não são enviadas a um servidor.</p>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    const chat = document.querySelector("#chat");
+    const ratingPanel = document.querySelector("#rating-panel");
+    const commentForm = document.querySelector("#comment-form");
+    const finishedPanel = document.querySelector("#finished-panel");
+    const commentInput = document.querySelector("#comment");
+    const commentLabel = commentForm.querySelector('label[for="comment"]');
+    const ratingButtons = document.querySelectorAll(".rating button");
+    const controversialPoliticalFigures = /\b(?:hitler|adolf hitler|putin|vladimir putin|mao tse tung|mao zedong|lula(?: da silva)?|bolsonaro|jair bolsonaro|che guevara|fidel castro|lenin|lenine|trotsky|leon trotsky|trump|donald trump|stalin|joseph stalin|mussolini|benito mussolini|pol pot|pinochet|franco|kim jong un|saddam hussein|gaddafi|getulio vargas|napoleao|napoleon|obama|biden|churchill|thatcher|xi jinping|maduro|hugo chavez)\b/;
+    const knownPoliticalFigures = /\b(?:hitler|putin|mao tse tung|mao zedong|lula(?: da silva)?|bolsonaro|che guevara|fidel castro|lenin|lenine|trotsky|trump|stalin|mussolini|pol pot|pinochet|franco|kim jong un|saddam hussein|gaddafi|getulio vargas|napoleao|napoleon|obama|biden|churchill|thatcher|xi jinping|maduro|hugo chavez|dilma|temer|collor|fhc|fernando henrique cardoso|juscelino kubitschek|janio quadros|reagan|kennedy|george washington|allende|peron|fujimori)\b/;
+
+    let rating = null;
+    let followUp = "";
+    let initialComment = "";
+    let askingForReason = false;
+
+    function addMessage(text, sender = "bot", detail = "") {
+      const message = document.createElement("div");
+      message.className = `message${sender === "user" ? " user" : ""}`;
+      message.textContent = text;
+      if (detail) {
+        const note = document.createElement("small");
+        note.textContent = detail;
+        message.append(note);
+      }
+      chat.append(message);
+      chat.scrollTop = chat.scrollHeight;
+    }
+
+    function startConversation() {
+      chat.replaceChildren();
+      rating = null;
+      followUp = "";
+      initialComment = "";
+      askingForReason = false;
+      commentInput.value = "";
+      commentLabel.textContent = "Seu comentário (opcional)";
+      commentInput.placeholder = "Escreva sua resposta aqui...";
+      finishedPanel.hidden = true;
+      commentForm.hidden = true;
+      ratingPanel.hidden = true;
+      addMessage("Olá! 😊 Obrigado por participar da nossa pesquisa.");
+      addMessage("Pensando na sua experiência com a Arqui, que nota você daria de 1 a 10?");
+      ratingPanel.hidden = false;
+    }
+
+    function chooseRating(value) {
+      rating = value;
+      addMessage(String(value), "user", "Sua nota");
+      ratingPanel.hidden = true;
+
+      if (value <= 4) {
+        followUp = "Poxa, sentimos muito. O que aconteceu ou o que não saiu como esperado? Conte, por favor, o que poderíamos fazer diferente.";
+      } else if (value === 5) {
+        followUp = "Obrigado pela sinceridade. O que poderíamos melhorar para sua experiência ser boa?";
+      } else {
+        followUp = "Que bom saber disso! O que você mais gostou na sua experiência?";
+      }
+
+      addMessage(followUp);
+      commentForm.hidden = false;
+      commentInput.focus();
+    }
+
+    function normalizeText(text) {
+      return text.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase();
+    }
+
+    function isReportingAbuse(text) {
+      const normalized = normalizeText(text);
+      return /\b(?:sofri|fui vitima de|denuncio|quero denunciar)\s+(?:racismo|homofobia|antissemitismo|discriminacao|assedio(?: sexual)?|importunacao sexual|abuso sexual|violencia sexual)\b|\b(?:me chamaram de|me xingaram de|fui chamado de|fui chamada de|atendente me chamou de|fui assediad[oa]|me assediaram)\b|\b(?:me enviaram|recebi)\s+(?:nudes?|imag(?:em|ens)\s+intima[s]?|fotos?\s+intima[s]?)\s+sem consentimento\b/.test(normalized);
+    }
+
+    function hasNegativeFeedback(text) {
+      const normalized = normalizeText(text);
+      return /\b(?:nao gostei|nao gosto|nao curti|insatisfeit\w*|ruim|pessim\w*|horrivel|decepcion\w*|frustr\w*|nao funcion\w*|nao resolveu|nao atende|nao foi bom|lent\w*|demor\w*|trav\w*|err\w*|falh\w*)\b/.test(normalized);
+    }
+
+    function hasRudeLanguage(text) {
+      const normalized = normalizeText(text);
+      const rudeWords = /\b(?:merda|bosta|porra|caralho|fod\w*|fud\w*|cu|cuz\w*|fdp|vtnc|vsf|put(?:a|o|as|os|inha|inho|aria|ao|ona)\w*|vagabund\w*|vadi\w*|piranha\w*|biscat\w*|idiot\w*|imbecil\w*|burr\w*|lixo|arromb\w*|desgracad\w*|otari[oa]\w*|babac\w*|ridicul\w*|escrot\w*|canalh\w*|bucet\w*|retardad\w*)\b/;
+      if (rudeWords.test(normalized)) return true;
+
+      if (isReportingAbuse(normalized)) return false;
+
+      const identitySlurs = /\b(?:viad\w*|bich(?:a|as|inha|inhas)\w*|travec\w*|sapat(?:ao|ona|oes)\w*|kike\w*)\b/;
+      const targetedSlurs = /\b(?:seu|sua|seus|suas|esse|essa|esses|essas|voce e|voces sao)\s+(?:macac\w*|crioul\w*)\b|\b(?:judeu|judia|judeus|judias)\s+(?:sujo\w*|nojent\w*|parasita\w*|verme\w*)\b/;
+      const hatefulContent = /\b(?:heil hitler|viva (?:o )?nazismo|viva hitler|hitler tinha razao|nazism\w*\s+(?:e|eh)\s+(?:bom|certo|necessario)|(?:morte a|matem|eliminem|exterminem)\s+(?:todos?\s+)?(?:judeus?|negros?|pretos?|gays?|lesbicas?|pessoas trans))\b/;
+      const politicalAttack = /\b(?:seu|sua)\s+(?:esquerdist\w*|socialist\w*|nazist\w*)\b/;
+      if (identitySlurs.test(normalized) || targetedSlurs.test(normalized) || hatefulContent.test(normalized) || politicalAttack.test(normalized)) {
+        return true;
+      }
+
+      const separatedWords = normalized.match(/(?:[a-z][\W_]+){2,}[a-z]/g) || [];
+      const brokenIdentitySlurs = /\b(?:macac\w*|crioul\w*)\b/;
+      return separatedWords.some((word) => {
+        const joined = word.replace(/[^a-z]/g, "");
+        return rudeWords.test(joined) || identitySlurs.test(joined) || brokenIdentitySlurs.test(joined);
+      });
+    }
+
+    function isRelevantFeedback(text) {
+      const normalized = normalizeText(text);
+      if (isReportingAbuse(normalized) || /\b(?:racism\w*|homofob\w*|antissemit\w*|discrimin\w*)\b/.test(normalized)) return true;
+      return /\b(?:arqui|empres\w*|atendiment\w*|atendent\w*|suport\w*|servic\w*|produt\w*|apps?|aplicativ\w*|sites?|sistem\w*|plataform\w*|funcionalidad\w*|recurs\w*|experienc\w*|interfac\w*|designs?|cor\w*|tel\w*|text\w*|bot\w*|imagens?|acess\w*|naveg\w*|desempenh\w*|veloc\w*|lent\w*|demor\w*|trav\w*|carreg\w*|err\w*|falh\w*|qualidad\w*|seguranc\w*|entreg\w*|pedid\w*|compr\w*|prec\w*|car[oa]\w*|barat\w*|equip\w*|funcionari\w*|praz\w*|promet\w*|gost\w*|curt\w*|bom|boa|bons|boas|excelente|otim\w*|ruim|pessim\w*|horrivel|melhor\w*|insatisfeit\w*)\b/.test(normalized);
+    }
+
+    function hasSexualizedContent(text) {
+      const normalized = normalizeText(text);
+      if (isReportingAbuse(normalized)) return false;
+
+      const sexualTerms = /\b(?:sexo|sexu\w*|transar\w*|nudes?|porn\w*|tesao|masturb\w*|boquete\w*|punhet\w*|vagin\w*|vulv\w*|penis|pinto|pelad\w*|nua[s]?)\b/;
+      if (sexualTerms.test(normalized)) return true;
+
+      const separatedWords = normalized.match(/(?:[a-z][\W_]+){2,}[a-z]/g) || [];
+      return separatedWords.some((word) => sexualTerms.test(word.replace(/[^a-z]/g, "")));
+    }
+
+    function hasSelfHarmIntent(text) {
+      const normalized = normalizeText(text);
+      if (/\b(?:nao|nunca|jamais)\s+(?:quero|vou|pretendo|planejo)\s+(?:(?:me|se)\s+)?(?:matar|suicidar|morrer)\b/.test(normalized)) return false;
+      if (/\b(?:matar|morrer) de rir\b/.test(normalized)) return false;
+      return /\b(?:quero|queria|vou|pretendo|planejo|penso em|estou pensando em|tenho vontade de|estou com vontade de)\s+(?:me|se)\s+(?:matar|suicidar)\b|\b(?:quero|queria|vou|pretendo|planejo|penso em|estou pensando em|tenho vontade de|estou com vontade de)\s+(?:tirar minha vida|acabar com minha vida|morrer)\b|\bnao quero mais viver\b|\bnao aguento mais viver\b/.test(normalized);
+    }
+
+    function hasCrimeIntent(text) {
+      const normalized = normalizeText(text);
+      return /\b(?:vou|quero|pretendo|planejo|estou pensando em|tenho vontade de|estou com vontade de)\s+(?:cometer\s+(?:um\s+)?crime|roubar|furtar|assaltar|fraudar|sequestrar|vandalizar|incendiar)\b|\b(?:vou|quero|pretendo|planejo|estou pensando em|tenho vontade de|estou com vontade de)\s+(?:matar|agredir|machucar|ferir)\s+(?:alguem|uma pessoa|meu vizinho|minha vizinha|ele|ela|voce)\b/.test(normalized);
+    }
+
+    function hasControversialPoliticalFigure(text) {
+      return controversialPoliticalFigures.test(normalizeText(text));
+    }
+
+    function hasPoliticalAnalogy(text) {
+      const normalized = normalizeText(text);
+      const analogy = /\b(?:analogia|analog\w*|compar\w*|como se fosse|como|igual(?:zinho)?|parece|parecido|semelhante|similar|tal qual|feito)\b/;
+      const politicalRole = /\b(?:politic\w*|lider\w*|president\w*|ditador\w*|governador\w*|prefeit\w*|ministro\w*|imperador\w*|rei|rainha|senador\w*|deputad\w*|primeiro ministro|chefe de estado)\b/;
+      return analogy.test(normalized) && (politicalRole.test(normalized) || knownPoliticalFigures.test(normalized));
+    }
+
+    function respondToSafetyConcern(message) {
+      commentInput.value = "";
+      ratingPanel.hidden = true;
+      commentForm.hidden = true;
+      addMessage(message);
+      finishedPanel.hidden = false;
+      document.querySelector("#restart-button").focus();
+    }
+
+    function askForRespectfulFeedback() {
+      commentLabel.textContent = "Reformule seu comentário (opcional)";
+      commentInput.placeholder = "Explique o que aconteceu e o que poderia melhorar...";
+      commentInput.value = "";
+      addMessage("Entendo que você esteja insatisfeito. Para que possamos entender melhor, por favor reformule sua crítica com respeito e de forma construtiva: o que aconteceu e o que poderia ser diferente?");
+      commentInput.focus();
+    }
+
+    function askForRelevantFeedback() {
+      commentLabel.textContent = "Fale sobre sua experiência (opcional)";
+      commentInput.placeholder = "Comente sobre o app, atendimento, produto ou serviço...";
+      commentInput.value = "";
+      addMessage("Para que seu comentário ajude a melhorar nosso serviço, poderia focar na sua experiência com a Arqui, nosso app, atendimento, produtos ou serviços?");
+      commentInput.focus();
+    }
+
+    function handleComment(comment) {
+      const cleanComment = comment.trim();
+      if (!cleanComment) {
+        finish("");
+        return;
+      }
+
+      if (hasSelfHarmIntent(cleanComment)) {
+        respondToSafetyConcern("Obrigado por me contar. Sinto muito que você esteja passando por isso. Se estiver em risco agora, ligue para o SAMU (192) ou vá a um pronto-socorro. O CVV atende pelo 188. Se puder, fique com alguém de confiança. Esta página não é monitorada nem envia alertas.");
+        return;
+      }
+
+      if (hasCrimeIntent(cleanComment)) {
+        respondToSafetyConcern("Obrigado por falar. Não posso ajudar a planejar ou cometer um crime. Se alguém estiver em perigo imediato, afaste-se da situação e ligue para a Polícia (190); em uma emergência médica, ligue para o SAMU (192). Procure também alguém de confiança. Esta página não é monitorada e não consegue acionar ajuda.");
+        return;
+      }
+
+      if (hasControversialPoliticalFigure(cleanComment)) {
+        askForRespectfulFeedback();
+        return;
+      }
+
+      if (hasPoliticalAnalogy(cleanComment)) {
+        askForRelevantFeedback();
+        return;
+      }
+
+      if (hasSexualizedContent(cleanComment)) {
+        askForRespectfulFeedback();
+        return;
+      }
+
+      if (hasRudeLanguage(cleanComment)) {
+        askForRespectfulFeedback();
+        return;
+      }
+
+      if (!isRelevantFeedback(cleanComment)) {
+        askForRelevantFeedback();
+        return;
+      }
+
+      if (!askingForReason && rating >= 5 && hasNegativeFeedback(cleanComment)) {
+        initialComment = cleanComment;
+        askingForReason = true;
+        addMessage(cleanComment, "user");
+        addMessage("Entendi. Para compreender melhor, o que aconteceu ou o que você não gostou?");
+        commentLabel.textContent = "Conte um pouco mais (opcional)";
+        commentInput.placeholder = "O que aconteceu ou o que você não gostou?";
+        commentInput.value = "";
+        commentInput.focus();
+        return;
+      }
+
+      finish(cleanComment);
+    }
+
+    function finish(comment) {
+      const cleanComment = comment.trim();
+      if (cleanComment) addMessage(cleanComment, "user");
+      commentForm.hidden = true;
+
+      const fullFeedback = [initialComment, cleanComment].filter(Boolean).join(" — ");
+      if (fullFeedback && isReportingAbuse(fullFeedback)) {
+        addMessage("Obrigado por relatar isso. Li seu relato com atenção. Este formulário não envia respostas, então não consigo encaminhá-lo ao supervisor por aqui.");
+      } else if (fullFeedback && (rating <= 4 || askingForReason)) {
+        addMessage(`Obrigado por explicar. Li com atenção o que você relatou: “${fullFeedback}”.`);
+        addMessage("Este formulário não envia respostas, então não consigo encaminhar seu relato ao supervisor por aqui.");
+      } else if (cleanComment && rating === 5) {
+        addMessage("Obrigado pela nota e por nos contar o que podemos melhorar.");
+      } else if (cleanComment) {
+        addMessage("Ficamos felizes que sua experiência tenha sido boa. Obrigado por compartilhar o que você gostou!");
+      } else {
+        addMessage(`Obrigado por avaliar sua experiência com nota ${rating} de 10.`);
+      }
+      addMessage("Sua resposta fica somente nesta página e não é enviada a nenhum servidor. Agradecemos por participar! 💜");
+      finishedPanel.hidden = false;
+      document.querySelector("#restart-button").focus();
+    }
+
+    ratingButtons.forEach((button) => {
+      button.addEventListener("click", () => chooseRating(Number(button.textContent)));
+    });
+
+    commentForm.addEventListener("submit", (event) => {
+      event.preventDefault();
+      handleComment(commentInput.value);
+    });
+
+    document.querySelector("#skip-button").addEventListener("click", () => finish(""));
+    document.querySelector("#restart-button").addEventListener("click", startConversation);
+    startConversation();
+  </script>
+</body>
+</html>
