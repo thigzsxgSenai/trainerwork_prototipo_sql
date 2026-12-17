@@ -14,7 +14,7 @@ A plataforma permite organizar treinamentos, disponibilizar materiais de aprendi
 | [Diego Felipe Magalhães Donato] | [Manutenção.] |
 | [Gabriel Guedes Vasconcelos Silva] | [Criação do sistema do site, Manutenção.] |
 | [Luiz Carlos dos Santos de Santana] | [Manutenção.] | 
-| [Vinícius Silva da Rocha Gomes] | [Manutenção.] |
+| [Vinícius Silva da Rocha Gomes] | [Manutenção e sistema de avaliação do site.] |
 
 *Preencher com os nomes e as funções efetivamente desempenhadas por cada integrante.*
 
